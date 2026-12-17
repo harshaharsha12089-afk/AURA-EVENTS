@@ -990,6 +990,8 @@ body::before {
 }
 
 
+
+/* FINAL BACKGROUND FIX */
 body::before {
     content: "";
     position: fixed;
@@ -1005,4 +1007,7 @@ body::before {
         url("assets/aura-celebration-background.webp");
 
     background-size: cover;
-    background-position
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
