@@ -1025,6 +1025,6 @@ body::before {
 /* Move AURA logo left on mobile */
 @media (max-width: 768px) {
     .site-header .brand {
-        transform: translateX(-12px);
+        transform: translateX(-52px);
     }
 }
