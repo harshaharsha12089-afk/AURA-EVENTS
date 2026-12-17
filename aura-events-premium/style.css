@@ -1011,3 +1011,20 @@ body::before {
     background-repeat: no-repeat;
 }
 
+/* Mobile logo refinement */
+@media (max-width: 768px) {
+  .site-header .brand img {
+    width: 105px !important;
+    height: auto !important;
+    max-height: 42px !important;
+    object-fit: contain !important;
+    mix-blend-mode: screen;
+  }
+}
+
+/* Move AURA logo left on mobile */
+@media (max-width: 768px) {
+    .site-header .brand {
+        transform: translateX(-12px);
+    }
+}
