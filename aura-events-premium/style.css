@@ -818,3 +818,191 @@ img, video, svg {
     animation-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   AURA EVENTS — CINEMATIC BACKGROUND + MOBILE FIT
+   Uses the existing assets/hero-event.jpg image.
+   Keeps the current black and champagne-gold brand colours.
+   ========================================================= */
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: #080807;
+}
+
+/* A soft, darkened event photo behind the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+background-image:
+  linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.48),
+    rgba(8, 8, 7, 0.58),
+    rgba(8, 8, 7, 0.72)
+  ),
+  url("assets/aura-celebration-background.webp");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+
+/* Keep the page content above the cinematic background */
+.site-header,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Slightly translucent section surfaces let the photo show through subtly */
+.site-header {
+  background: rgba(8, 8, 7, 0.90);
+}
+
+.trust-strip,
+.services,
+.packages,
+.booking,
+.footer {
+  background-color: rgba(8, 8, 7, 0.58);
+}
+
+/* Make the hero image frame feel integrated with the background */
+.hero-image-frame {
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.38);
+}
+
+/* Prevent long headline words from escaping the mobile viewport */
+.hero-copy,
+.hero h1,
+.hero-copy > p {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    width: calc(100% - 40px);
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .hero h1 {
+    width: 100%;
+    font-size: clamp(30px, 9.2vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.6px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .hero-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    min-width: 0;
+    flex: 1 1 auto;
+    padding-inline: 10px;
+    font-size: 8px;
+    text-align: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+
+  .visual-caption {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .whatsapp-float {
+    position: fixed;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 99999;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero h1 {
+    font-size: clamp(29px, 8.8vw, 36px);
+  }
+
+  .hero-actions .btn {
+    letter-spacing: 0.4px;
+  }
+}
+
+
+/* ===== AURA HERO BACKGROUND FINAL REFINEMENT ===== */
+
+/* Move the background image down to reveal more of the people */
+body::before {
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Remove the empty celebration image placeholder */
+.hero-visual {
+    display: none !important;
+}
+
+/* Give the hero heading more room */
+.hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.hero-copy {
+    max-width: 780px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Keep text readable without hiding the background */
+body::before {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(8, 8, 7, 0.38),
+            rgba(8, 8, 7, 0.48),
+            rgba(8, 8, 7, 0.68)
+        ),
+        url("assets/aura-celebration-background.webp");
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(8, 8, 7, 0.42),
+            rgba(8, 8, 7, 0.60)
+        ),
+        url("assets/aura-celebration-background.webp");
+
+    background-size: cover;
+    background-position
