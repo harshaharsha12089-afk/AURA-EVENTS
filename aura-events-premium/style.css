@@ -857,6 +857,7 @@ background-image:
 background-size: cover;
 background-position: center;
 background-repeat: no-repeat;
+}
 
 
 /* Keep the page content above the cinematic background */
@@ -1022,9 +1023,9 @@ body::before {
   }
 }
 
-/* Move AURA logo left on mobile */
-@media (max-width: 768px) {
-    .site-header .brand {
-        transform: translateX(-52px);
+/* Move header logo left on mobile */
+@media (max-width: 700px) {
+    .site-header > img {
+        transform: translateX(-60px);
     }
 }
